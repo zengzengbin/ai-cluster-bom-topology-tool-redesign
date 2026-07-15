@@ -24,6 +24,10 @@ export function ProductHome({ onSelect }: ProductHomeProps) {
             </button>
           ))}
         </div>
+        <div className="home-notices">
+          <p><strong>限制说明：</strong>本工具只适用于 B300 智算组网计算，支持TH5T与TH5两组设备选择，即 GPU 最大规模不能超过 960 台。</p>
+          <p><strong>免责声明：</strong>本工具仅供参考，生成结果可能存在误差。正式对外输出前请自行复核确认；因直接采信本工具结果造成的相关损失，由使用方自行承担。</p>
+        </div>
       </section>
     </main>
   );
