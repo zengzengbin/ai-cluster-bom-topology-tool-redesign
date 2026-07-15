@@ -4,7 +4,7 @@ const SESSION_KEY = "ai-cluster-bom-gate:passed";
 const ATTEMPT_KEY = "ai-cluster-bom-gate:fail-count";
 const LOCKOUT_KEY = "ai-cluster-bom-gate:locked-until";
 
-const PASSWORD_HASH = "2b6ae978c836e1878bef7f41e3fc2ce6c1b918214fabcbafcf98499bf2388b27";
+const PASSWORD_HASH = "c9a614ee95ff94361657353006b9df890015bc07e6fc427f5c764bba8a3039f9";
 const MAX_ATTEMPTS = 5;
 const LOCKOUT_MS = 30_000;
 
