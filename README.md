@@ -8,8 +8,6 @@
 
 [打开 GitHub Pages](https://zengzengbin.github.io/ai-cluster-bom-topology-tool-redesign/)
 
-> 页面设置了前端访问门禁，仅用于减少非目标用户的直接访问，不等同于服务端身份认证。
-
 ## 主要功能
 
 - 支持 **TH5T（64×400G）** 与 **TH5（128×400G）** 两类计算网产品。
@@ -85,8 +83,7 @@ pnpm build
 ├─ src/
 │  ├─ components/        # 输入面板、BOM 表格及各类拓扑组件
 │  ├─ domain/            # 计算网、存储网和管理网计算逻辑
-│  ├─ App.tsx            # 工作台入口与页面编排
-│  └─ PasswordGate.tsx   # 静态页面前端访问门禁
+│  └─ App.tsx            # 工作台入口与页面编排
 ├─ scripts/
 │  └─ assert-single-file.mjs
 ├─ .github/workflows/
@@ -102,10 +99,6 @@ pnpm build
 2. 使用锁文件安装依赖。
 3. 执行构建及单文件校验。
 4. 将 `dist/` 发布到 GitHub Pages。
-
-## 安全说明
-
-本项目部署在静态托管环境中，前端访问门禁不能替代真正的服务器端鉴权。客户端代码、哈希值和构建产物均可能被具备技术能力的访问者分析，不应在仓库或前端代码中保存客户资料、账号凭据、密钥及其他敏感数据。
 
 ## 免责声明
 
