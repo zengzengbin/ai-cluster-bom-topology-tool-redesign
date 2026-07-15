@@ -60,6 +60,7 @@ h1, h2, p { margin-top: 0; }
 .field-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 .field-grid label { display: grid; gap: 7px; color: #495969; font-size: 0.9rem; }
 .field-grid input, .field-grid select { border: 1px solid #b9c7d3; border-radius: 8px; font: inherit; padding: 9px 10px; }
+.number-input-wrap { display: block; position: relative; }.number-input-wrap input { box-sizing: border-box; padding-right: 86px; width: 100%; }.input-watermark { color: #96a4b1; font-size: .76rem; pointer-events: none; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); }
 .summary-card { align-items: baseline; display: flex; gap: 14px; }
 .summary-card strong { color: #146c9c; font-size: 2rem; }
 .workspace-tabs { border-bottom: 1px solid #cdd9e2; display: flex; gap: 4px; margin-top: 24px; overflow-x: auto; }
@@ -155,3 +156,120 @@ th { background: #f5f8fa; color: #4b5c6b; font-size: 0.85rem; }
 .topology-title-large { fill: #b94e00; font-size: 18px; font-weight: 700; }
 .topology-note { fill: #5f6d7b; font-size: 12px; }
 .topology-info { fill: #6b4700; font-size: 13px; }
+
+.password-gate {
+  align-items: center;
+  background: radial-gradient(circle at 50% -15%, #254970 0%, #101c2e 40%, #070c16 100%);
+  box-sizing: border-box;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 32px 24px;
+  position: fixed;
+  z-index: 9999;
+}
+.password-gate::before {
+  background-image:
+    linear-gradient(rgba(119, 184, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(119, 184, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  content: "";
+  inset: 0;
+  mask-image: linear-gradient(to bottom, transparent, #000 25%, transparent);
+  opacity: 0.5;
+  position: absolute;
+}
+.password-card {
+  background: linear-gradient(160deg, rgba(33, 66, 100, 0.78), rgba(15, 29, 49, 0.74));
+  border: 1px solid rgba(145, 211, 255, 0.34);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36), inset 0 1px rgba(255, 255, 255, 0.12);
+  color: #edf7ff;
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+  padding: 32px 30px;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+.password-card h1 {
+  color: #7fd8ff;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-shadow: 0 0 18px rgba(86, 182, 255, 0.32);
+}
+.password-eyebrow {
+  color: #78c7ff;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  margin: 0;
+}
+.password-hint {
+  color: #b4c8d8;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0 0 6px;
+}
+.password-label {
+  color: #cfdcea;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.password-input {
+  background: rgba(7, 17, 32, 0.45);
+  border: 1px solid rgba(145, 211, 255, 0.34);
+  border-radius: 10px;
+  color: #edf7ff;
+  font: inherit;
+  padding: 10px 12px;
+}
+.password-input:focus-visible {
+  border-color: #8cdbff;
+  box-shadow: 0 0 0 3px rgba(76, 181, 255, 0.18);
+  outline: none;
+}
+.password-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.password-submit {
+  background: linear-gradient(135deg, #2f6fed, #1c4ed0);
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  margin-top: 6px;
+  padding: 11px 14px;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+.password-submit:hover:not(:disabled),
+.password-submit:focus-visible:not(:disabled) {
+  filter: brightness(1.1);
+  outline: none;
+  transform: translateY(-1px);
+}
+.password-submit:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.2) brightness(0.85);
+}
+.password-error {
+  background: rgba(194, 65, 59, 0.18);
+  border: 1px solid rgba(194, 65, 59, 0.42);
+  border-radius: 8px;
+  color: #fbc8c3;
+  font-size: 0.86rem;
+  margin: 0;
+  padding: 8px 10px;
+}
+.password-footer {
+  color: #90a4b8;
+  font-size: 0.78rem;
+  margin: 6px 0 0;
+}
