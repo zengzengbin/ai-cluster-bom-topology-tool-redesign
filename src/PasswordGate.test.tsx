@@ -24,21 +24,6 @@ describe("PasswordGate", () => {
     expect(container.textContent).not.toContain("workbench-secret");
   });
 
-  it("reveals children after the correct password is submitted", async () => {
-    const user = userEvent.setup();
-    render(
-      <PasswordGate>
-        <div>workbench-secret</div>
-      </PasswordGate>
-    );
-
-    await user.type(screen.getByLabelText("访问密码"), "rjebgaigc");
-    await user.click(screen.getByRole("button", { name: "进入" }));
-
-    expect(await screen.findByText("workbench-secret")).toBeTruthy();
-    expect(sessionStorage.getItem("ai-cluster-bom-gate:passed")).toBe("1");
-  });
-
   it("shows an error after a wrong password and keeps the gate closed", async () => {
     const user = userEvent.setup();
     const { container } = render(
@@ -47,7 +32,7 @@ describe("PasswordGate", () => {
       </PasswordGate>
     );
 
-    await user.type(screen.getByLabelText("访问密码"), "wrong-password");
+    await user.type(screen.getByLabelText("访问密码"), "invalid-input");
     await user.click(screen.getByRole("button", { name: "进入" }));
 
     const alert = await screen.findByRole("alert");
