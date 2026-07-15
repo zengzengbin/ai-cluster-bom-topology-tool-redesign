@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { BomTable } from "./components/BomTable";
 import { InputPanel } from "./components/InputPanel";
+import { clampServerValue } from "./components/InputPanel";
 import { StorageTopology } from "./components/StorageTopology";
 import { ComputeTopology } from "./components/ComputeTopology";
 import { ParticleBackground } from "./components/ParticleBackground";
@@ -47,7 +48,7 @@ export function App() {
   const overviewTopology = useMemo(() => buildOverviewTopology(input, computeTopology, topology, inband, outOfBand), [input, computeTopology, topology, inband, outOfBand]);
   const fourNetworkDevices = (computeTopology.supported ? computeTopology.leaf + computeTopology.spine : 0) + storage.metrics.leaf + storage.metrics.spine + inband.metrics.deviceCount + outOfBand.metrics.access + outOfBand.metrics.aggregation;
 
-  if (atHome) return <ProductHome onSelect={(computeProduct) => { setInput((current) => ({ ...current, computeProduct })); setAtHome(false); }} />;
+  if (atHome) return <ProductHome onSelect={(computeProduct) => { setInput((current) => ({ ...current, computeProduct, b300Servers: clampServerValue("b300Servers", current.b300Servers, computeProduct), allFlashServers: clampServerValue("allFlashServers", current.allFlashServers, computeProduct), hybridStorageServers: clampServerValue("hybridStorageServers", current.hybridStorageServers, computeProduct), managementServers: clampServerValue("managementServers", current.managementServers, computeProduct) })); setAtHome(false); }} />;
 
   return (
     <><ParticleBackground /><main className="app-shell">

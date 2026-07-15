@@ -1,4 +1,4 @@
-import type { ProjectInput, StorageNicMode } from "../domain/types";
+import type { ComputeProduct, ProjectInput, StorageNicMode } from "../domain/types";
 
 interface InputPanelProps {
   input: ProjectInput;
@@ -19,9 +19,19 @@ const storageModes: Array<{ value: StorageNicMode; label: string }> = [
   { value: "2x200g", label: "2×200G" }
 ];
 
+export const serverLimits: Record<ComputeProduct, { b300Servers: { min: number; max: number }; otherServers: { min: number; max: number } }> = {
+  th5t: { b300Servers: { min: 1, max: 224 }, otherServers: { min: 0, max: 64 } },
+  th5: { b300Servers: { min: 1, max: 960 }, otherServers: { min: 0, max: 128 } }
+};
+
+export function clampServerValue(key: (typeof serverFields)[number]["key"], value: number, product: ComputeProduct) {
+  const limit = key === "b300Servers" ? serverLimits[product].b300Servers : serverLimits[product].otherServers;
+  return Math.min(limit.max, Math.max(limit.min, Math.trunc(value) || 0));
+}
+
 export function InputPanel({ input, onChange }: InputPanelProps) {
   function updateServer(key: (typeof serverFields)[number]["key"], value: string) {
-    onChange({ ...input, [key]: Math.max(0, Math.trunc(Number(value) || 0)) });
+    onChange({ ...input, [key]: clampServerValue(key, Number(value), input.computeProduct) });
   }
 
   return (
@@ -32,7 +42,10 @@ export function InputPanel({ input, onChange }: InputPanelProps) {
         {serverFields.map((field) => (
           <label key={field.key}>
             <span>{field.label}</span>
-            <input type="number" min="0" value={input[field.key]} onChange={(event) => updateServer(field.key, event.target.value)} />
+            <span className="number-input-wrap">
+              <input aria-label={field.label} type="number" min={field.key === "b300Servers" ? serverLimits[input.computeProduct].b300Servers.min : serverLimits[input.computeProduct].otherServers.min} max={field.key === "b300Servers" ? serverLimits[input.computeProduct].b300Servers.max : serverLimits[input.computeProduct].otherServers.max} value={input[field.key]} onChange={(event) => updateServer(field.key, event.target.value)} />
+              <span className="input-watermark" aria-hidden="true">{field.key === "b300Servers" ? `范围 ${serverLimits[input.computeProduct].b300Servers.min}–${serverLimits[input.computeProduct].b300Servers.max}` : `范围 ${serverLimits[input.computeProduct].otherServers.min}–${serverLimits[input.computeProduct].otherServers.max}`}</span>
+            </span>
           </label>
         ))}
         <label>
